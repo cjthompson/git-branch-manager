@@ -24,6 +24,16 @@
 
 ### Follow up on partially implemented tasks #002–#037 (P002)
 - Cover `job_queue/execute.rs`
+- Cover `git/operations/remote.rs`
+- Cover `git/tags.rs`
+
+## 2026-10-31
+
+### Follow up on partially implemented tasks #002–#037 (P002)
+- Cover `ahead_behind.rs`
+- Cover `app/settings.rs`
+- Cover `app/mouse_search.rs`
+- Cover `app/keys_views.rs`
 
 ## 2026-10-23
 
