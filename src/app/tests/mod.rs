@@ -16,13 +16,16 @@ mod graph_enrichment_publish;
 mod graph_updates;
 mod info_modal_worktree_menu;
 mod jump_to_graph;
+mod keys_views;
 mod merge_confidence;
 mod modal_keys;
+mod mouse_search;
 mod navigation;
 mod operation_results;
 mod primary_code;
 mod recovery;
 mod render_rows;
+mod settings;
 mod squash_stash_prompt;
 mod startup_settings;
 
