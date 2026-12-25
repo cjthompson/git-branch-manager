@@ -6,7 +6,7 @@ A layered view of the crate's modules and their dependencies, generated from the
 real `use` graph by [`cargo-modules`](https://github.com/regexident/cargo-modules)
 — not hand-drawn, so it stays accurate.
 
-See [Background task architecture](background-tasks.md) for the proposed scheduler and internal task API.
+See [Background task plans](background-tasks.md) for the standalone runtime and Git Branch Manager integration.
 
 ## Regenerate
 
