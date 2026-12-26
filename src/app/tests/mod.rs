@@ -24,6 +24,7 @@ mod navigation;
 mod operation_results;
 mod primary_code;
 mod recovery;
+mod remote_base_checkout;
 mod render_rows;
 mod settings;
 mod squash_stash_prompt;

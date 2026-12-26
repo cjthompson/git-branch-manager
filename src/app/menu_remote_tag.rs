@@ -34,10 +34,8 @@ impl App {
             },
             MenuItem {
                 label: "Checkout".into(),
-                enabled: !pinned && !has_local,
-                reason: if pinned {
-                    Some("base".into())
-                } else if has_local {
+                enabled: !has_local,
+                reason: if has_local {
                     Some("local exists".into())
                 } else {
                     None
