@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-25
+
+### Checkout base branch
+- Allow checking out the base branch from local and remote rows; the current branch and branches checked out in a worktree stay blocked
+
 ## 2026-11-23
 
 ### Graph squash-merge markers and optional merge arrows (P001)
