@@ -14,7 +14,6 @@ use tracing::{field, info_span, instrument, Span};
         base_oid = field::Empty,
         result_count = field::Empty,
         branch_iter_error_count = field::Empty,
-        missing_name_count = field::Empty,
         local_branch_count = field::Empty,
         tracked_branch_count = field::Empty,
         gone_branch_count = field::Empty,
@@ -62,7 +61,6 @@ pub(super) fn collect_branch_metadata(
     .in_scope(|| repo.branches(Some(BranchType::Local)))?;
 
     let mut branch_iter_error_count = 0usize;
-    let mut missing_name_count = 0usize;
     let mut local_branch_count = 0usize;
     let mut tracked_branch_count = 0usize;
     let mut gone_branch_count = 0usize;
@@ -83,13 +81,7 @@ pub(super) fn collect_branch_metadata(
                 return Err(err.into());
             }
         };
-        let name = match branch.name()? {
-            Some(n) => n.to_string(),
-            None => {
-                missing_name_count += 1;
-                continue;
-            }
-        };
+        let name = branch.name()?.to_string();
 
         let is_current = current_branch.as_deref() == Some(&name);
         let is_base = name == base_branch;
@@ -114,7 +106,7 @@ pub(super) fn collect_branch_metadata(
             .in_scope(|| branch.upstream())
         {
             Ok(upstream) => {
-                let remote_ref = upstream.name()?.unwrap_or_default().to_string();
+                let remote_ref = upstream.name()?.to_string();
                 let gone = upstream.get().target().is_none()
                     || repo
                         .find_reference(upstream.get().name().unwrap_or_default())
@@ -285,7 +277,6 @@ pub(super) fn collect_branch_metadata(
 
     span.record("result_count", branches.len() as u64);
     span.record("branch_iter_error_count", branch_iter_error_count as u64);
-    span.record("missing_name_count", missing_name_count as u64);
     span.record("local_branch_count", local_branch_count as u64);
     span.record("tracked_branch_count", tracked_branch_count as u64);
     span.record("gone_branch_count", gone_branch_count as u64);

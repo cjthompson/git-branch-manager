@@ -68,10 +68,8 @@ pub fn detect_base_branch(repo: &Repository, override_base: Option<&str>) -> Res
 
     // Last resort: first branch
     let branches = repo.branches(Some(BranchType::Local))?;
-    for (branch, _) in branches.flatten() {
-        if let Some(name) = branch.name()? {
-            return Ok(name.to_string());
-        }
+    if let Some((branch, _)) = branches.flatten().next() {
+        return Ok(branch.name()?.to_string());
     }
 
     Err(GitError::CannotDetectBase)

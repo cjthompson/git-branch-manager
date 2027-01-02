@@ -51,9 +51,9 @@ impl GraphRepositoryState {
         }
         for branch in repo.branches(Some(git2::BranchType::Local)).map_err(|error| error.message().to_string())? {
             let (branch, _) = branch.map_err(|error| error.message().to_string())?;
-            let Some(name) = branch.name().map_err(|error| error.message().to_string())?.map(str::to_string) else { continue };
+            let name = branch.name().map_err(|error| error.message().to_string())?.to_string();
             let Ok(upstream) = branch.upstream() else { continue };
-            let Some(upstream_name) = upstream.name().ok().flatten().map(str::to_string) else { continue };
+            let Some(upstream_name) = upstream.name().ok().map(str::to_string) else { continue };
             let tracking = match (branch.get().target(), upstream.get().target()) {
                 (Some(local), Some(remote)) => repo.graph_ahead_behind(local, remote).ok().map(|(ahead, behind)| (Some(ahead.try_into().unwrap_or(u32::MAX)), Some(behind.try_into().unwrap_or(u32::MAX)))),
                 _ => None,

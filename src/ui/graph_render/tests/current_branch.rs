@@ -78,7 +78,7 @@ fn graph_current_branch_commit_row_is_tinted_with_checked_row_background() {
 }
 
 #[test]
-fn graph_current_branch_state_column_abbreviates_WT_and_drops_count() {
+fn graph_current_branch_state_column_abbreviates_wt_and_drops_count() {
     let backend = TestBackend::new(80, 12);
     let mut terminal = Terminal::new(backend).unwrap();
     let mut state = GraphState::new();

@@ -9,7 +9,7 @@ pub(super) fn local_branches(repo: &Repository) -> Vec<(String, Oid)> {
     let mut out = Vec::new();
     if let Ok(branches) = repo.branches(Some(git2::BranchType::Local)) {
         for (branch, _) in branches.flatten() {
-            if let (Ok(Some(name)), Some(oid)) = (branch.name(), branch.get().target()) {
+            if let (Ok(name), Some(oid)) = (branch.name(), branch.get().target()) {
                 out.push((name.to_string(), oid));
             }
         }

@@ -18,10 +18,7 @@ pub fn list_remote_branches_phase1(
 
     for branch_result in branches {
         let (branch, _) = branch_result?;
-        let name = match branch.name()? {
-            Some(n) => n.to_string(),
-            None => continue,
-        };
+        let name = branch.name()?.to_string();
 
         // Skip HEAD pseudo-refs
         if name.ends_with("/HEAD") {

@@ -8,7 +8,7 @@ use std::sync::atomic::AtomicBool;
 fn fixture() -> (tempfile::TempDir, Repository) {
     let dir = tempfile::tempdir().unwrap();
     let mut options = RepositoryInitOptions::new();
-    options.initial_head("main");
+    options.initial_head("main").unwrap();
     let repo = Repository::init_opts(dir.path(), &options).unwrap();
     (dir, repo)
 }

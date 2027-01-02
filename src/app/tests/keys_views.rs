@@ -230,9 +230,8 @@ fn branches_r_t_w_switch_views_and_start_loads() {
         .unwrap()
         .recv_timeout(std::time::Duration::from_secs(10))
         .unwrap();
-    assert!(worktrees
-        .iter()
-        .any(|worktree| worktree.path == repo_dir.path()));
+    let repo_path = std::fs::canonicalize(repo_dir.path()).unwrap();
+    assert!(worktrees.iter().any(|worktree| worktree.path == repo_path));
 }
 
 #[test]

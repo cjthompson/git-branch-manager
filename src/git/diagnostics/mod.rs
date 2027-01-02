@@ -181,7 +181,7 @@ fn remote_branch_names(repo: &Repository) -> HashSet<String> {
     let mut out = HashSet::new();
     if let Ok(branches) = repo.branches(Some(git2::BranchType::Remote)) {
         for (branch, _) in branches.flatten() {
-            if let Ok(Some(name)) = branch.name() {
+            if let Ok(name) = branch.name() {
                 out.insert(name.to_string());
             }
         }

@@ -36,13 +36,10 @@ pub(super) fn collect_ref_data(
         .map_err(|error| error.message().to_string())?
     {
         let (branch, _) = branch.map_err(|error| error.message().to_string())?;
-        let Some(name) = branch
+        let name = branch
             .name()
             .map_err(|error| error.message().to_string())?
-            .map(str::to_string)
-        else {
-            continue;
-        };
+            .to_string();
         let Some(target) = branch.get().target() else {
             continue;
         };
@@ -62,13 +59,10 @@ pub(super) fn collect_ref_data(
         .map_err(|error| error.message().to_string())?
     {
         let (branch, _) = branch.map_err(|error| error.message().to_string())?;
-        let Some(name) = branch
+        let name = branch
             .name()
             .map_err(|error| error.message().to_string())?
-            .map(str::to_string)
-        else {
-            continue;
-        };
+            .to_string();
         if name.ends_with("/HEAD") {
             continue;
         }
@@ -178,7 +172,7 @@ pub(super) fn collect_ref_data(
         .tag_names(None)
         .map_err(|error| error.message().to_string())?
         .iter()
-        .filter_map(|name| name.ok().flatten())
+        .filter_map(Result::ok)
     {
         let Ok(target) = repository
             .revparse_single(&format!("refs/tags/{name}"))

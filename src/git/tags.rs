@@ -18,7 +18,6 @@ pub fn list_tags(repo: &Repository) -> Vec<TagInfo> {
         .iter()
         .flatten()
         .filter_map(|name| {
-            let name = name?;
             let ref_name = format!("refs/tags/{name}");
             let reference = repo.find_reference(&ref_name).ok()?;
 

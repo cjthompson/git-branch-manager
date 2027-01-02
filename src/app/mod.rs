@@ -260,7 +260,7 @@ fn branch_input_fingerprint(repo: &git2::Repository, base_branch: &str) -> u64 {
     let mut tips: Vec<(String, String)> = Vec::new();
     if let Ok(branches) = repo.branches(Some(git2::BranchType::Local)) {
         for (branch, _) in branches.flatten() {
-            if let (Ok(Some(name)), Some(oid)) = (branch.name(), branch.get().target()) {
+            if let (Ok(name), Some(oid)) = (branch.name(), branch.get().target()) {
                 tips.push((name.to_string(), oid.to_string()));
             }
         }

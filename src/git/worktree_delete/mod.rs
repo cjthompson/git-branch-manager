@@ -177,7 +177,7 @@ pub(crate) fn find_worktree_for_path(repo: &Repository, target_path: &Path) -> O
     let names = repo.worktrees().ok()?;
     names
         .iter()
-        .filter_map(|n| n.ok().flatten())
+        .filter_map(Result::ok)
         .find_map(|name| {
             let wt = repo.find_worktree(name).ok()?;
             let wt_canonical = std::fs::canonicalize(wt.path()).ok()?;

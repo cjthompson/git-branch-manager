@@ -1,7 +1,7 @@
 use super::*;
 
 #[test]
-fn graph_current_branch_state_column_starts_with_HEAD_label() {
+fn graph_current_branch_state_column_starts_with_head_label() {
     let backend = TestBackend::new(80, 12);
     let mut terminal = Terminal::new(backend).unwrap();
     let mut state = GraphState::new();
@@ -68,7 +68,7 @@ fn graph_current_branch_state_column_starts_with_HEAD_label() {
 }
 
 #[test]
-fn graph_non_current_branch_state_column_does_not_render_HEAD_label() {
+fn graph_non_current_branch_state_column_does_not_render_head_label() {
     let backend = TestBackend::new(80, 12);
     let mut terminal = Terminal::new(backend).unwrap();
     let mut state = GraphState::new();
