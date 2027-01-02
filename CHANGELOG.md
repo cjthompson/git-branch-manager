@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02
+
+### Dependencies
+- Upgrade `gleisbau` to v0.7.7 and `git2` 0.21 → 0.22
+
 ## 2026-12-25
 
 ### Checkout base branch

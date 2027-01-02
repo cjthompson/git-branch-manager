@@ -700,7 +700,7 @@ dependencies = [
 
 [[package]]
 name = "git-branch-manager"
-version = "1.16.7"
+version = "1.16.8"
 dependencies = [
  "anyhow",
  "arboard",
